@@ -1,0 +1,84 @@
+{
+  "name": "Illustrative Industrial Park (synthetic example)",
+  "note": "SYNTHETIC, ILLUSTRATIVE DATA ONLY. Every figure in this file is invented to demonstrate the tool; it does not describe any real project, site, market or transaction.",
+  "currency": "USD",
+  "land_cost": 18000000,
+  "discount_rate": 0.11,
+  "exit_cap_rate": 0.08,
+  "exit_month": 72,
+  "exit_selling_cost_pct": 0.015,
+  "phases": [
+    {
+      "name": "Phase 1 - trunk infrastructure and serviced plots",
+      "start_month": 1,
+      "construction_months": 18,
+      "hard_cost": 32000000,
+      "soft_cost": 4500000,
+      "contingency_pct": 0.05,
+      "spend_curve": "s_curve",
+      "sales": [
+        {
+          "name": "Serviced industrial plots",
+          "units": 60,
+          "price_per_unit": 900000,
+          "units_per_month": 2.5,
+          "price_escalation": 0.03,
+          "sales_cost_pct": 0.03
+        }
+      ]
+    },
+    {
+      "name": "Phase 2 - standard factory buildings",
+      "start_month": 13,
+      "construction_months": 18,
+      "hard_cost": 38000000,
+      "soft_cost": 5000000,
+      "contingency_pct": 0.05,
+      "spend_curve": "s_curve",
+      "leases": [
+        {
+          "name": "Standard factory buildings",
+          "leasable_area": 90000,
+          "rent_per_area_year": 78,
+          "lease_up_months": 24,
+          "lease_up_curve": "s_curve",
+          "stabilised_vacancy": 0.07,
+          "opex_per_area_year": 9,
+          "rent_growth": 0.025,
+          "opex_growth": 0.02
+        }
+      ]
+    }
+  ],
+  "financing": {
+    "equity_share": 0.4,
+    "construction_loan": {
+      "ltc": 0.6,
+      "interest_rate": 0.09,
+      "capitalise_interest": true
+    },
+    "permanent_loan": {
+      "refinance_month": 60,
+      "ltv": 0.6,
+      "interest_rate": 0.075,
+      "amortisation_years": 20,
+      "min_dscr": 1.25
+    }
+  },
+  "scenarios": {
+    "downside": {
+      "hard_cost_pct": 0.12,
+      "price_pct": -0.1,
+      "rent_pct": -0.08,
+      "absorption_pct": -0.25,
+      "exit_cap_rate": 0.09
+    },
+    "upside": {
+      "hard_cost_pct": -0.03,
+      "price_pct": 0.05,
+      "rent_pct": 0.05,
+      "absorption_pct": 0.2,
+      "exit_cap_rate": 0.075
+    }
+  }
+}
